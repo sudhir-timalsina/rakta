@@ -1,0 +1,31 @@
+{
+  "name": "rakta",
+  "version": "1.0.0",
+  "description": "Rakta: a blood donor network for Nepal. Post urgent blood requests and connect with compatible, eligible donors nearby. MERN stack, deploys to Vercel.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18.18"
+  },
+  "scripts": {
+    "setup": "npm install && npm install --prefix client",
+    "dev": "concurrently -n api,web -c red,cyan \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "node --watch server/dev.js",
+    "dev:web": "npm run dev --prefix client",
+    "build": "npm run build --prefix client",
+    "start": "node server/dev.js",
+    "seed": "node server/seed.js",
+    "test": "node --test server/utils/blood.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.8.4"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}
